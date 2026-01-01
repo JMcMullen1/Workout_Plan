@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4-Week Hyrox Mesocycle – Weekly Workout Planner</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card-bg: #020617;
+      --card-border: #1f2937;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #facc15;
+
+      --goal-jump: #f59e0b;  /* gold / jump & dunk */
+      --goal-murph: #22c55e; /* green / Murph strength */
+      --goal-hyrox: #3b82f6; /* blue / Hyrox */
+      --goal-bjj: #a855f7;   /* purple / BJJ */
+
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 18px 35px rgba(0,0,0,0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
+      color: var(--text-main);
+      padding: 24px 12px 40px;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0.35rem auto 0;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .tagline span {
+      display: inline-block;
+      width: 22px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent));
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 18px auto 10px;
+      font-size: 0.8rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(55,65,81,0.7);
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .legend-color.jump { background: var(--goal-jump); }
+    .legend-color.murph { background: var(--goal-murph); }
+    .legend-color.hyrox { background: var(--goal-hyrox); }
+    .legend-color.bjj   { background: var(--goal-bjj); }
+
+    .info-bar {
+      margin: 14px auto 22px;
+      max-width: 800px;
+      background: rgba(15,23,42,0.85);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(55,65,81,0.7);
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .info-bar strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Week sections */
+    .week-section {
+      margin-bottom: 24px;
+      border-radius: var(--radius-lg);
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(31,41,55,0.9);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .week-header {
+      padding: 12px 16px;
+      background: linear-gradient(to right, rgba(15,23,42,0.95), rgba(6,78,59,0.8));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .week-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .week-title {
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .week-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .week-focus {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      text-align: right;
+      max-width: 260px;
+    }
+
+    .week-body {
+      padding: 14px;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .day-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .day-name {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #f9fafb;
+    }
+
+    .day-focus-text {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: right;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .rest-tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px dashed rgba(148,163,184,0.9);
+      color: var(--text-muted);
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    .workout {
+      border-radius: 8px;
+      padding: 7px 8px 8px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(30,64,175,0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .workout.jump    { border-left: 4px solid var(--goal-jump); }
+    .workout.murph   { border-left: 4px solid var(--goal-murph); }
+    .workout.hyrox   { border-left: 4px solid var(--goal-hyrox); }
+    .workout.bjj     { border-left: 4px solid var(--goal-bjj); }
+
+    .goal-tag {
+      align-self: flex-start;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+      color: #020617;
+    }
+
+    .goal-tag.jump  { background: var(--goal-jump); }
+    .goal-tag.murph { background: var(--goal-murph); }
+    .goal-tag.hyrox { background: var(--goal-hyrox); }
+    .goal-tag.bjj   { background: var(--goal-bjj); }
+
+    .workout-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .workout-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .log-row {
+      margin-top: 2px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .log-row label {
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-muted);
+    }
+
+    .log-row input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+    }
+
+    .log-row input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      background: rgba(15,23,42,0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(55,65,81,0.9);
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      color: var(--text-main);
+    }
+
+    .log-row input[type="text"]::placeholder {
+      color: rgba(148,163,184,0.7);
+    }
+
+    .day-notes {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .day-notes textarea {
+      width: 100%;
+      min-height: 46px;
+      resize: vertical;
+      border-radius: 8px;
+      border: 1px solid rgba(55,65,81,0.9);
+      background: rgba(15,23,42,0.9);
+      padding: 4px 6px;
+      color: var(--text-main);
+      font-size: 0.72rem;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 16px 8px 32px; }
+      header h1 { font-size: 1.4rem; }
+      .week-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .week-focus { text-align: left; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="tagline">
+        <span></span>
+        4-WEEK HYROX / JUMP / MURPH / BJJ PLAN
+        <span></span>
+      </div>
+      <h1>Weekly Workout Planner</h1>
+      <p>
+        A 4-week mesocycle combining lower-body hypertrophy, Hyrox simulations,
+        Murph-style push/pull volume and BJJ solo training – all colour-coded by goal.
+      </p>
+    </header>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-color jump"></span> Jump higher &amp; dunk (basketball)
+      </div>
+      <div class="legend-item">
+        <span class="legend-color murph"></span> Murph press-up / pull-up capacity
+      </div>
+      <div class="legend-item">
+        <span class="legend-color hyrox"></span> Hyrox 1:30 finish
+      </div>
+      <div class="legend-item">
+        <span class="legend-color bjj"></span> BJJ conditioning &amp; skills
+      </div>
+    </div>
+
+    <div class="info-bar">
+      <strong>How to use this page:</strong>
+      Each card shows your planned work for that day. Tick <em>Done</em> and log notes, reps or times
+      in the text boxes. Calisthenics are done <strong>5 times per day</strong> on the listed days.
+      Second Hyrox session each week has a slightly faster target 1 km time.
+      Adjust as needed for recovery and listen to your body.
+    </div>
+
+    <!-- WEEK 1 -->
+    <section class="week-section">
+      <div class="week-header">
+        <div class="week-title-group">
+          <div class="week-title">Week 1</div>
+          <div class="week-subtitle">
+            Base volume: introduce machines, daily calisthenics, half Hyrox sims &amp; BJJ solo.
+          </div>
+        </div>
+        <div class="week-focus">
+          Hypertrophy machines (Mon), alternating press-up/chin-up vs dips/rows
+          (Mon–Sat), Thursday jump session, two half Hyrox sims, 3x BJJ solo.
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="week-grid">
+          <!-- Week 1 Monday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Mon</div>
+              <div class="day-focus-text">Hypertrophy + Murph volume</div>
+            </div>
+
+            <div class="workout jump">
+              <span class="goal-tag jump">Jump / Dunk</span>
+              <div class="workout-title">Lower-Body Hypertrophy Machines</div>
+              <div class="workout-desc">
+                Gym machines only. Examples: leg press, leg curl, leg extension,
+                seated calf raise, hip abductor/adductor. 3–4 sets of 8–12 reps per exercise,
+                controlled tempo, focusing on quad, glute and calf strength for vertical jump.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Weights used / sets / RPE" />
+              </div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                Perform this mini-block 5 times spread through the day:
+                <strong>Press-ups: 10 reps</strong>,
+                <strong>Chin-ups: 1 rep</strong>.
+                Focus on good form and full range.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Any breaks / form notes" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea placeholder="Energy levels, soreness, anything to tweak next week."></textarea>
+            </div>
+          </article>
+
+          <!-- Week 1 Tuesday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Tue</div>
+              <div class="day-focus-text">Murph pull + Half Hyrox + BJJ</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                Mini-block, 5 times today:
+                <strong>Dips: 1 rep</strong>,
+                <strong>Bent-over KB rows (24 kg): 6 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Shoulder / elbow feel" />
+              </div>
+            </div>
+
+            <div class="workout hyrox">
+              <span class="goal-tag hyrox">Hyrox</span>
+              <div class="workout-title">Half Hyrox Simulation (Pro Weights)</div>
+              <div class="workout-desc">
+                Approx. half-distance Hyrox: e.g. 4 × 1 km runs with 4–5 stations
+                (SkiErg, sled push, sled pull, burpee broad jumps, etc.).
+                Run at current 1 km pace (~5:00) to feel out the work.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Total time / avg 1 km pace" />
+              </div>
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills (Video)</div>
+              <div class="workout-desc">
+                20–30 minutes following a BJJ Fanatics instructional:
+                hip escapes, bridges, technical stand ups, sit-throughs.
+                Focus on smooth, efficient movement.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Techniques covered / rounds" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 1 Wednesday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Wed</div>
+              <div class="day-focus-text">Murph volume</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                Repeat 5 times today:
+                <strong>Press-ups: 12 reps</strong>,
+                <strong>Chin-ups: 2 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Any sets to failure?" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 1 Thursday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Thu</div>
+              <div class="day-focus-text">Jump session + Murph + BJJ</div>
+            </div>
+
+            <div class="workout jump">
+              <span class="goal-tag jump">Jump / Dunk</span>
+              <div class="workout-title">Basketball Jump Session</div>
+              <div class="workout-desc">
+                Court session focusing on jumps: approach jumps, standing jumps,
+                off-two and off-one finishes, and jump technique. Keep jumps quality-focused.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Jumps / best attempts / dunk attempts" />
+              </div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 2 reps</strong>,
+                <strong>KB rows (24 kg): 8 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Scap / elbow notes" />
+              </div>
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes drilling movements that support guard retention,
+                wrestling entries or top control – all solo.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Positions drilled" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 1 Friday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Fri</div>
+              <div class="day-focus-text">Murph volume</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 14 reps</strong>,
+                <strong>Chin-ups: 3 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Grip / fatigue notes" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 1 Saturday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Sat</div>
+              <div class="day-focus-text">Murph pull + Half Hyrox (target 5:00/km)</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 3 reps</strong>,
+                <strong>KB rows (24 kg): 10 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Chest / triceps feel" />
+              </div>
+            </div>
+
+            <div class="workout hyrox">
+              <span class="goal-tag hyrox">Hyrox</span>
+              <div class="workout-title">Half Hyrox Simulation (Pro Weights)</div>
+              <div class="workout-desc">
+                Second Hyrox session this week.
+                Aim for <strong>~5:00 per 1 km run</strong> on average.
+                Note total time and how sustainable the pace feels.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Total time / avg 1 km pace" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 1 Sunday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Sun</div>
+              <div class="day-focus-text">Recovery + BJJ solo</div>
+            </div>
+
+            <div class="rest-tag">
+              No scheduled calisthenics – focus on recovery and light movement.
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes easy solo work from BJJ Fanatics video:
+                flows, transitions, light conditioning.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="What you drilled / rounds" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea placeholder="Check-in: fatigue, joints, sleep, readiness for Week 2."></textarea>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 2 -->
+    <section class="week-section">
+      <div class="week-header">
+        <div class="week-title-group">
+          <div class="week-title">Week 2</div>
+          <div class="week-subtitle">
+            Progression: increased calis reps, same structure, Hyrox 2nd session target ~4:55/km.
+          </div>
+        </div>
+        <div class="week-focus">
+          Keep the pattern identical; reps and running pace nudge upwards.
+          Monitor recovery and adjust if needed.
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="week-grid">
+          <!-- Week 2 Monday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Mon</div>
+              <div class="day-focus-text">Hypertrophy + Murph volume</div>
+            </div>
+
+            <div class="workout jump">
+              <span class="goal-tag jump">Jump / Dunk</span>
+              <div class="workout-title">Lower-Body Hypertrophy Machines</div>
+              <div class="workout-desc">
+                Same structure as Week 1 – increase load slightly or add a set
+                if recovery is good. Focus on intent and power out of the hole.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="New loads / extra sets" />
+              </div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 16 reps</strong>,
+                <strong>Chin-ups: 4 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Rep quality / breaks" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 2 Tuesday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Tue</div>
+              <div class="day-focus-text">Murph pull + Half Hyrox + BJJ</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 4 reps</strong>,
+                <strong>KB rows (24 kg): 12 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Any joint niggles?" />
+              </div>
+            </div>
+
+            <div class="workout hyrox">
+              <span class="goal-tag hyrox">Hyrox</span>
+              <div class="workout-title">Half Hyrox Simulation</div>
+              <div class="workout-desc">
+                Similar to Week 1, half-distance Hyrox with pro weights.
+                Hold a sustainable pace – this is your “practice” session.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Total time / station notes" />
+              </div>
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes: revisit Week 1 movements and add a new sequence
+                (e.g. granby rolls, sit-outs).
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Movements added" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 2 Wednesday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Wed</div>
+              <div class="day-focus-text">Murph volume</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 18 reps</strong>,
+                <strong>Chin-ups: 5 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Fatigue / scaling if needed" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 2 Thursday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Thu</div>
+              <div class="day-focus-text">Jump session + Murph + BJJ</div>
+            </div>
+
+            <div class="workout jump">
+              <span class="goal-tag jump">Jump / Dunk</span>
+              <div class="workout-title">Basketball Jump Session</div>
+              <div class="workout-desc">
+                Repeat jump-focused basketball, track jump height or rim touch consistency
+                if possible for progress.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Progress vs Week 1" />
+              </div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 5 reps</strong>,
+                <strong>KB rows (24 kg): 14 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Any form breakdown?" />
+              </div>
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes, focus on sequences to support seminar readiness
+                (e.g. Oliveira-style pressure / movement if known).
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Key focus today" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 2 Friday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Fri</div>
+              <div class="day-focus-text">Murph volume</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 20 reps</strong>,
+                <strong>Chin-ups: 6 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Scaling? bands / incline if needed" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 2 Saturday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Sat</div>
+              <div class="day-focus-text">Murph pull + Half Hyrox (target ~4:55/km)</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 6 reps</strong>,
+                <strong>KB rows (24 kg): 16 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Chest / lats fatigue" />
+              </div>
+            </div>
+
+            <div class="workout hyrox">
+              <span class="goal-tag hyrox">Hyrox</span>
+              <div class="workout-title">Half Hyrox Simulation – Faster Pace</div>
+              <div class="workout-desc">
+                Second Hyrox session this week.
+                Aim to average around <strong>4:55 per 1 km run</strong> if safe.
+                Focus on pacing and breathing.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Total time / avg 1 km pace" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 2 Sunday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Sun</div>
+              <div class="day-focus-text">Recovery + BJJ solo</div>
+            </div>
+
+            <div class="rest-tag">
+              No scheduled calisthenics – prioritise mobility, walking, light movement.
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes easy solo drilling, reinforcing movements from the week.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Focus / how tired you felt" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 3 -->
+    <section class="week-section">
+      <div class="week-header">
+        <div class="week-title-group">
+          <div class="week-title">Week 3</div>
+          <div class="week-subtitle">
+            Peak volume week: higher calis reps, Hyrox 2nd session target ~4:50/km.
+          </div>
+        </div>
+        <div class="week-focus">
+          Same pattern; this is your heaviest calisthenics week.
+          Keep jump and Hyrox quality high while monitoring fatigue.
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="week-grid">
+          <!-- Week 3 Monday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Mon</div>
+              <div class="day-focus-text">Hypertrophy + Murph volume</div>
+            </div>
+
+            <div class="workout jump">
+              <span class="goal-tag jump">Jump / Dunk</span>
+              <div class="workout-title">Lower-Body Hypertrophy Machines</div>
+              <div class="workout-desc">
+                Repeat Week 2 structure. You can push weight or reps if you feel good,
+                or maintain to manage overall fatigue.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Progress vs Week 2" />
+              </div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 22 reps</strong>,
+                <strong>Chin-ups: 7 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Any scaling required?" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 3 Tuesday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Tue</div>
+              <div class="day-focus-text">Murph pull + Half Hyrox + BJJ</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 7 reps</strong>,
+                <strong>KB rows (24 kg): 18 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Form / joint feedback" />
+              </div>
+            </div>
+
+            <div class="workout hyrox">
+              <span class="goal-tag hyrox">Hyrox</span>
+              <div class="workout-title">Half Hyrox Simulation</div>
+              <div class="workout-desc">
+                Half-distance Hyrox, keep effort strong but controlled.
+                This is still more of a “practice” session.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Total time / difficulty" />
+              </div>
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes. Combine sequences into flowing chains to simulate scrambles.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Chains / transitions" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 3 Wednesday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Wed</div>
+              <div class="day-focus-text">Murph volume</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 24 reps</strong>,
+                <strong>Chin-ups: 8 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="How close to failure?" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 3 Thursday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Thu</div>
+              <div class="day-focus-text">Jump session + Murph + BJJ</div>
+            </div>
+
+            <div class="workout jump">
+              <span class="goal-tag jump">Jump / Dunk</span>
+              <div class="workout-title">Basketball Jump Session</div>
+              <div class="workout-desc">
+                Third week of jump work. Try consistent jump technique and track
+                if you’re getting closer to the rim / dunk.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Jump height / rim touches" />
+              </div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 8 reps</strong>,
+                <strong>KB rows (24 kg): 20 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Any scaling / pauses" />
+              </div>
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes, focus on keeping intensity moderate to balance this
+                higher-volume week.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="RPE / drill notes" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 3 Friday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Fri</div>
+              <div class="day-focus-text">Murph volume</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 26 reps</strong>,
+                <strong>Chin-ups: 9 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Form / rest pattern" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 3 Saturday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Sat</div>
+              <div class="day-focus-text">Murph pull + Half Hyrox (target ~4:50/km)</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 9 reps</strong>,
+                <strong>KB rows (24 kg): 22 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Chest / back fatigue" />
+              </div>
+            </div>
+
+            <div class="workout hyrox">
+              <span class="goal-tag hyrox">Hyrox</span>
+              <div class="workout-title">Half Hyrox Simulation – Faster Pace</div>
+              <div class="workout-desc">
+                Second Hyrox session this week.
+                Aim to average around <strong>4:50 per 1 km run</strong> if safe.
+                This is your biggest running push before Week 4 full Hyrox.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Total time / avg 1 km pace" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 3 Sunday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Sun</div>
+              <div class="day-focus-text">Recovery + BJJ solo</div>
+            </div>
+
+            <div class="rest-tag">
+              No calis. Use this day to recover: sleep, food, light walking, mobility.
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes, easy pace – mostly technique and flow, not conditioning.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Any new insights / ideas" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 4 -->
+    <section class="week-section">
+      <div class="week-header">
+        <div class="week-title-group">
+          <div class="week-title">Week 4</div>
+          <div class="week-subtitle">
+            Deload-ish on volume, but includes 1 full Hyrox; 2nd Hyrox target ~4:45/km.
+          </div>
+        </div>
+        <div class="week-focus">
+          Keep the same pattern, slightly lower total fatigue by not pushing every set to max.
+          Saturday becomes a <strong>full Hyrox</strong> with pro weights.
+        </div>
+      </div>
+      <div class="week-body">
+        <div class="week-grid">
+          <!-- Week 4 Monday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Mon</div>
+              <div class="day-focus-text">Hypertrophy + Murph volume</div>
+            </div>
+
+            <div class="workout jump">
+              <span class="goal-tag jump">Jump / Dunk</span>
+              <div class="workout-title">Lower-Body Hypertrophy Machines</div>
+              <div class="workout-desc">
+                Final week. You can keep weights similar and focus on crisp reps,
+                or reduce slightly as you prepare for the full Hyrox.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Loads / feel" />
+              </div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 28 reps</strong>,
+                <strong>Chin-ups: 10 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Feasibility / scaling if needed" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 4 Tuesday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Tue</div>
+              <div class="day-focus-text">Murph pull + Half Hyrox + BJJ</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 10 reps</strong>,
+                <strong>KB rows (24 kg): 24 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Any need to reduce volume?" />
+              </div>
+            </div>
+
+            <div class="workout hyrox">
+              <span class="goal-tag hyrox">Hyrox</span>
+              <div class="workout-title">Half Hyrox Simulation</div>
+              <div class="workout-desc">
+                Final half Hyrox session. Aim for solid but not all-out effort
+                to keep something in reserve for the full Hyrox.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Total time / readiness check" />
+              </div>
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes – keep intensity moderate, prioritise quality movement.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Energy vs previous weeks" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 4 Wednesday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Wed</div>
+              <div class="day-focus-text">Murph volume</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 30 reps</strong>,
+                <strong>Chin-ups: 11 reps</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Intensity / any modifications" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 4 Thursday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Thu</div>
+              <div class="day-focus-text">Jump session + Murph + BJJ</div>
+            </div>
+
+            <div class="workout jump">
+              <span class="goal-tag jump">Jump / Dunk</span>
+              <div class="workout-title">Basketball Jump Session</div>
+              <div class="workout-desc">
+                Final week jump session. Keep quality high, volume moderate.
+                Think “sharpening”, not destroying yourself.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Best jumps / how close to dunk" />
+              </div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 11 reps</strong>,
+                <strong>KB rows (24 kg): 26 reps/side</strong>.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Any scaling due to full Hyrox coming" />
+              </div>
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Solo Grappling Drills</div>
+              <div class="workout-desc">
+                20–30 minutes; keep it light and technical to stay fresh for Hyrox
+                and seminar-style demands.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Key movements / positions" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 4 Friday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Fri</div>
+              <div class="day-focus-text">Murph volume (taper feel)</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Press-ups &amp; Chin-ups (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Press-ups: 32 reps</strong>,
+                <strong>Chin-ups: 12 reps</strong>.
+                Consider stopping a couple of reps short of failure to stay fresh.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All 5 mini-sessions</label>
+                <input type="text" placeholder="Actual reps / adjustments" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+
+          <!-- Week 4 Saturday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Sat</div>
+              <div class="day-focus-text">Murph pull + FULL Hyrox (target ~4:45/km)</div>
+            </div>
+
+            <div class="workout murph">
+              <span class="goal-tag murph">Murph</span>
+              <div class="workout-title">Dips &amp; KB Rows (5x today)</div>
+              <div class="workout-desc">
+                5 mini-sessions:
+                <strong>Dips: 12 reps</strong>,
+                <strong>KB rows (24 kg): 28 reps/side</strong>.
+                You may slightly reduce volume here if needed for Hyrox.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> All / partially completed</label>
+                <input type="text" placeholder="What you actually did" />
+              </div>
+            </div>
+
+            <div class="workout hyrox">
+              <span class="goal-tag hyrox">Hyrox</span>
+              <div class="workout-title">Full Hyrox Simulation (Pro Weights)</div>
+              <div class="workout-desc">
+                Full Hyrox (8 × 1 km runs with all stations). 
+                Target average pace around <strong>4:45 per 1 km run</strong> if safe,
+                and aim to finish strong. This is your main test towards 1:30.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Completed</label>
+                <input type="text" placeholder="Total time / avg 1 km pace / how it felt" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea placeholder="Debrief: what worked, what to change next mesocycle."></textarea>
+            </div>
+          </article>
+
+          <!-- Week 4 Sunday -->
+          <article class="day-card">
+            <div class="day-header">
+              <div class="day-name">Sun</div>
+              <div class="day-focus-text">Recovery + BJJ solo (optional)</div>
+            </div>
+
+            <div class="rest-tag">
+              Use this to fully recover post-Hyrox:
+              walking, mobility, sleep, food. BJJ solo is optional.
+            </div>
+
+            <div class="workout bjj">
+              <span class="goal-tag bjj">BJJ</span>
+              <div class="workout-title">Light Solo Grappling Drills (Optional)</div>
+              <div class="workout-desc">
+                If energy allows, 10–20 minutes of the easiest solo drills at very low intensity.
+              </div>
+              <div class="log-row">
+                <label><input type="checkbox" /> Done</label>
+                <input type="text" placeholder="Or write 'rest' here" />
+              </div>
+            </div>
+
+            <div class="day-notes">
+              Day notes:
+              <textarea></textarea>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
