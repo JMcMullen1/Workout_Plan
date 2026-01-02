@@ -2,8 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4-Week Hyrox Mesocycle – Weekly Workout Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="2026 Training" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Personal training program tracker with mesocycle-based periodization" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <title>2026 Training</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -13,11 +20,12 @@
       --text-main: #e5e7eb;
       --text-muted: #9ca3af;
       --accent: #facc15;
+      --accent-dim: #a38a0f;
 
-      --goal-jump: #f59e0b;  /* gold / jump & dunk */
-      --goal-murph: #22c55e; /* green / Murph strength */
-      --goal-hyrox: #3b82f6; /* blue / Hyrox */
-      --goal-bjj: #a855f7;   /* purple / BJJ */
+      --goal-jump: #f59e0b;
+      --goal-murph: #22c55e;
+      --goal-hyrox: #3b82f6;
+      --goal-bjj: #a855f7;
 
       --radius-lg: 16px;
       --radius-md: 10px;
@@ -34,49 +42,165 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: radial-gradient(circle at top, #1f2937 0, #020617 40%, #000 100%);
       color: var(--text-main);
-      padding: 24px 12px 40px;
+      min-height: 100vh;
+      padding-bottom: env(safe-area-inset-bottom);
     }
 
+    /* App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(15,23,42,0.98), rgba(15,23,42,0.95));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(250,204,21,0.2);
+      padding: 16px 16px 12px;
+      padding-top: max(16px, env(safe-area-inset-top));
+    }
+
+    .app-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .app-title h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .app-logo {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Mesocycle Selector */
+    .mesocycle-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .mesocycle-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mesocycle-tab {
+      flex-shrink: 0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mesocycle-tab:hover {
+      border-color: var(--accent-dim);
+    }
+
+    .mesocycle-tab.active {
+      background: linear-gradient(135deg, rgba(250,204,21,0.2), rgba(245,158,11,0.15));
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mesocycle-tab.add-new {
+      border-style: dashed;
+      color: var(--text-muted);
+    }
+
+    /* Mesocycle Header */
+    .mesocycle-header {
+      background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(6,78,59,0.3));
+      border-bottom: 1px solid rgba(34,197,94,0.3);
+      padding: 16px;
+    }
+
+    .mesocycle-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mesocycle-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .mesocycle-dates {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-field {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(2,6,23,0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .date-field label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .date-field input[type="date"] {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      padding: 2px;
+      cursor: pointer;
+    }
+
+    .date-field input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+
+    .date-separator {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .mesocycle-description {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Main Content */
     main {
       max-width: 1200px;
       margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    header h1 {
-      font-size: 1.9rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    header p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      max-width: 640px;
-      margin: 0.35rem auto 0;
-    }
-
-    .tagline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .tagline span {
-      display: inline-block;
-      width: 22px;
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--accent));
+      padding: 20px 12px 40px;
     }
 
     /* Legend */
@@ -85,7 +209,7 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
-      margin: 18px auto 10px;
+      margin: 0 0 16px;
       font-size: 0.8rem;
     }
 
@@ -108,11 +232,10 @@
     .legend-color.jump { background: var(--goal-jump); }
     .legend-color.murph { background: var(--goal-murph); }
     .legend-color.hyrox { background: var(--goal-hyrox); }
-    .legend-color.bjj   { background: var(--goal-bjj); }
+    .legend-color.bjj { background: var(--goal-bjj); }
 
     .info-bar {
-      margin: 14px auto 22px;
-      max-width: 800px;
+      margin: 0 0 20px;
       background: rgba(15,23,42,0.85);
       border-radius: var(--radius-lg);
       border: 1px solid rgba(55,65,81,0.7);
@@ -233,10 +356,10 @@
       gap: 5px;
     }
 
-    .workout.jump    { border-left: 4px solid var(--goal-jump); }
-    .workout.murph   { border-left: 4px solid var(--goal-murph); }
-    .workout.hyrox   { border-left: 4px solid var(--goal-hyrox); }
-    .workout.bjj     { border-left: 4px solid var(--goal-bjj); }
+    .workout.jump { border-left: 4px solid var(--goal-jump); }
+    .workout.murph { border-left: 4px solid var(--goal-murph); }
+    .workout.hyrox { border-left: 4px solid var(--goal-hyrox); }
+    .workout.bjj { border-left: 4px solid var(--goal-bjj); }
 
     .goal-tag {
       align-self: flex-start;
@@ -249,10 +372,10 @@
       color: #020617;
     }
 
-    .goal-tag.jump  { background: var(--goal-jump); }
+    .goal-tag.jump { background: var(--goal-jump); }
     .goal-tag.murph { background: var(--goal-murph); }
     .goal-tag.hyrox { background: var(--goal-hyrox); }
-    .goal-tag.bjj   { background: var(--goal-bjj); }
+    .goal-tag.bjj { background: var(--goal-bjj); }
 
     .workout-title {
       font-size: 0.82rem;
@@ -282,8 +405,9 @@
     }
 
     .log-row input[type="checkbox"] {
-      width: 13px;
-      height: 13px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--goal-murph);
     }
 
     .log-row input[type="text"] {
@@ -318,11 +442,81 @@
       color: var(--text-main);
       font-size: 0.72rem;
       line-height: 1.3;
+      font-family: inherit;
+    }
+
+    /* Install prompt */
+    .install-prompt {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #1f2937, #0f172a);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      z-index: 1000;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .install-prompt.show {
+      display: block;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    .install-prompt p {
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .install-prompt .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .install-prompt button {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .install-prompt .btn-install {
+      background: var(--accent);
+      color: #020617;
+    }
+
+    .install-prompt .btn-install:hover {
+      background: #fde047;
+    }
+
+    .install-prompt .btn-dismiss {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
     }
 
     @media (max-width: 640px) {
-      body { padding: 16px 8px 32px; }
-      header h1 { font-size: 1.4rem; }
+      .app-header { padding: 12px 12px 10px; }
+      .app-title h1 { font-size: 1.4rem; }
+      .mesocycle-header { padding: 12px; }
+      .mesocycle-title-row { flex-direction: column; align-items: flex-start; }
+      .mesocycle-dates { width: 100%; }
+      .date-field { flex: 1; }
+      main { padding: 16px 8px 32px; }
       .week-header {
         flex-direction: column;
         align-items: flex-start;
@@ -332,41 +526,63 @@
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="tagline">
-        <span></span>
-        4-WEEK HYROX / JUMP / MURPH / BJJ PLAN
-        <span></span>
-      </div>
-      <h1>Weekly Workout Planner</h1>
-      <p>
-        A 4-week mesocycle combining lower-body hypertrophy, Hyrox simulations,
-        Murph-style push/pull volume and BJJ solo training – all colour-coded by goal.
-      </p>
-    </header>
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="app-title">
+      <svg class="app-logo" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="6" fill="#0f172a"/>
+        <text x="16" y="21" font-family="system-ui" font-size="14" font-weight="bold" text-anchor="middle" fill="#facc15">26</text>
+      </svg>
+      <h1>2026 TRAINING</h1>
+    </div>
+    <nav class="mesocycle-nav">
+      <button class="mesocycle-tab active" data-mesocycle="1">Mesocycle 1</button>
+      <button class="mesocycle-tab add-new" id="addMesocycleBtn">+ Add New</button>
+    </nav>
+  </header>
 
+  <!-- Mesocycle Info -->
+  <div class="mesocycle-header">
+    <div class="mesocycle-title-row">
+      <h2 class="mesocycle-name">Mesocycle 1: Hyrox / Jump / Murph / BJJ</h2>
+      <div class="mesocycle-dates">
+        <div class="date-field">
+          <label for="startDate">From</label>
+          <input type="date" id="startDate" value="2026-01-06" />
+        </div>
+        <span class="date-separator">to</span>
+        <div class="date-field">
+          <label for="endDate">To</label>
+          <input type="date" id="endDate" value="2026-02-02" />
+        </div>
+      </div>
+    </div>
+    <p class="mesocycle-description">
+      A 4-week mesocycle combining lower-body hypertrophy, Hyrox simulations,
+      Murph-style push/pull volume and BJJ solo training – all colour-coded by goal.
+    </p>
+  </div>
+
+  <main>
     <div class="legend">
       <div class="legend-item">
-        <span class="legend-color jump"></span> Jump higher &amp; dunk (basketball)
+        <span class="legend-color jump"></span> Jump higher &amp; dunk
       </div>
       <div class="legend-item">
-        <span class="legend-color murph"></span> Murph press-up / pull-up capacity
+        <span class="legend-color murph"></span> Murph capacity
       </div>
       <div class="legend-item">
-        <span class="legend-color hyrox"></span> Hyrox 1:30 finish
+        <span class="legend-color hyrox"></span> Hyrox 1:30
       </div>
       <div class="legend-item">
-        <span class="legend-color bjj"></span> BJJ conditioning &amp; skills
+        <span class="legend-color bjj"></span> BJJ skills
       </div>
     </div>
 
     <div class="info-bar">
-      <strong>How to use this page:</strong>
-      Each card shows your planned work for that day. Tick <em>Done</em> and log notes, reps or times
-      in the text boxes. Calisthenics are done <strong>5 times per day</strong> on the listed days.
-      Second Hyrox session each week has a slightly faster target 1 km time.
-      Adjust as needed for recovery and listen to your body.
+      <strong>How to use:</strong>
+      Tick <em>Done</em> and log notes in the text boxes. Calisthenics are done <strong>5 times per day</strong>.
+      Your progress is saved automatically to your device.
     </div>
 
     <!-- WEEK 1 -->
@@ -401,8 +617,8 @@
                 controlled tempo, focusing on quad, glute and calf strength for vertical jump.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Weights used / sets / RPE" />
+                <label><input type="checkbox" data-key="w1-mon-jump" /> Done</label>
+                <input type="text" data-key="w1-mon-jump-notes" placeholder="Weights used / sets / RPE" />
               </div>
             </div>
 
@@ -416,14 +632,14 @@
                 Focus on good form and full range.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Any breaks / form notes" />
+                <label><input type="checkbox" data-key="w1-mon-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w1-mon-murph-notes" placeholder="Any breaks / form notes" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea placeholder="Energy levels, soreness, anything to tweak next week."></textarea>
+              <textarea data-key="w1-mon-notes" placeholder="Energy levels, soreness, anything to tweak next week."></textarea>
             </div>
           </article>
 
@@ -443,8 +659,8 @@
                 <strong>Bent-over KB rows (24 kg): 6 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Shoulder / elbow feel" />
+                <label><input type="checkbox" data-key="w1-tue-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w1-tue-murph-notes" placeholder="Shoulder / elbow feel" />
               </div>
             </div>
 
@@ -457,8 +673,8 @@
                 Run at current 1 km pace (~5:00) to feel out the work.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Total time / avg 1 km pace" />
+                <label><input type="checkbox" data-key="w1-tue-hyrox" /> Completed</label>
+                <input type="text" data-key="w1-tue-hyrox-notes" placeholder="Total time / avg 1 km pace" />
               </div>
             </div>
 
@@ -471,14 +687,14 @@
                 Focus on smooth, efficient movement.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Techniques covered / rounds" />
+                <label><input type="checkbox" data-key="w1-tue-bjj" /> Done</label>
+                <input type="text" data-key="w1-tue-bjj-notes" placeholder="Techniques covered / rounds" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w1-tue-notes"></textarea>
             </div>
           </article>
 
@@ -498,14 +714,14 @@
                 <strong>Chin-ups: 2 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Any sets to failure?" />
+                <label><input type="checkbox" data-key="w1-wed-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w1-wed-murph-notes" placeholder="Any sets to failure?" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w1-wed-notes"></textarea>
             </div>
           </article>
 
@@ -524,8 +740,8 @@
                 off-two and off-one finishes, and jump technique. Keep jumps quality-focused.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Jumps / best attempts / dunk attempts" />
+                <label><input type="checkbox" data-key="w1-thu-jump" /> Completed</label>
+                <input type="text" data-key="w1-thu-jump-notes" placeholder="Jumps / best attempts / dunk attempts" />
               </div>
             </div>
 
@@ -538,8 +754,8 @@
                 <strong>KB rows (24 kg): 8 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Scap / elbow notes" />
+                <label><input type="checkbox" data-key="w1-thu-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w1-thu-murph-notes" placeholder="Scap / elbow notes" />
               </div>
             </div>
 
@@ -551,14 +767,14 @@
                 wrestling entries or top control – all solo.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Positions drilled" />
+                <label><input type="checkbox" data-key="w1-thu-bjj" /> Done</label>
+                <input type="text" data-key="w1-thu-bjj-notes" placeholder="Positions drilled" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w1-thu-notes"></textarea>
             </div>
           </article>
 
@@ -578,14 +794,14 @@
                 <strong>Chin-ups: 3 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Grip / fatigue notes" />
+                <label><input type="checkbox" data-key="w1-fri-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w1-fri-murph-notes" placeholder="Grip / fatigue notes" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w1-fri-notes"></textarea>
             </div>
           </article>
 
@@ -605,8 +821,8 @@
                 <strong>KB rows (24 kg): 10 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Chest / triceps feel" />
+                <label><input type="checkbox" data-key="w1-sat-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w1-sat-murph-notes" placeholder="Chest / triceps feel" />
               </div>
             </div>
 
@@ -619,14 +835,14 @@
                 Note total time and how sustainable the pace feels.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Total time / avg 1 km pace" />
+                <label><input type="checkbox" data-key="w1-sat-hyrox" /> Completed</label>
+                <input type="text" data-key="w1-sat-hyrox-notes" placeholder="Total time / avg 1 km pace" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w1-sat-notes"></textarea>
             </div>
           </article>
 
@@ -649,14 +865,14 @@
                 flows, transitions, light conditioning.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="What you drilled / rounds" />
+                <label><input type="checkbox" data-key="w1-sun-bjj" /> Done</label>
+                <input type="text" data-key="w1-sun-bjj-notes" placeholder="What you drilled / rounds" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea placeholder="Check-in: fatigue, joints, sleep, readiness for Week 2."></textarea>
+              <textarea data-key="w1-sun-notes" placeholder="Check-in: fatigue, joints, sleep, readiness for Week 2."></textarea>
             </div>
           </article>
         </div>
@@ -694,8 +910,8 @@
                 if recovery is good. Focus on intent and power out of the hole.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="New loads / extra sets" />
+                <label><input type="checkbox" data-key="w2-mon-jump" /> Done</label>
+                <input type="text" data-key="w2-mon-jump-notes" placeholder="New loads / extra sets" />
               </div>
             </div>
 
@@ -708,14 +924,14 @@
                 <strong>Chin-ups: 4 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Rep quality / breaks" />
+                <label><input type="checkbox" data-key="w2-mon-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w2-mon-murph-notes" placeholder="Rep quality / breaks" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w2-mon-notes"></textarea>
             </div>
           </article>
 
@@ -735,8 +951,8 @@
                 <strong>KB rows (24 kg): 12 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Any joint niggles?" />
+                <label><input type="checkbox" data-key="w2-tue-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w2-tue-murph-notes" placeholder="Any joint niggles?" />
               </div>
             </div>
 
@@ -745,11 +961,11 @@
               <div class="workout-title">Half Hyrox Simulation</div>
               <div class="workout-desc">
                 Similar to Week 1, half-distance Hyrox with pro weights.
-                Hold a sustainable pace – this is your “practice” session.
+                Hold a sustainable pace – this is your "practice" session.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Total time / station notes" />
+                <label><input type="checkbox" data-key="w2-tue-hyrox" /> Completed</label>
+                <input type="text" data-key="w2-tue-hyrox-notes" placeholder="Total time / station notes" />
               </div>
             </div>
 
@@ -761,14 +977,14 @@
                 (e.g. granby rolls, sit-outs).
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Movements added" />
+                <label><input type="checkbox" data-key="w2-tue-bjj" /> Done</label>
+                <input type="text" data-key="w2-tue-bjj-notes" placeholder="Movements added" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w2-tue-notes"></textarea>
             </div>
           </article>
 
@@ -788,14 +1004,14 @@
                 <strong>Chin-ups: 5 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Fatigue / scaling if needed" />
+                <label><input type="checkbox" data-key="w2-wed-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w2-wed-murph-notes" placeholder="Fatigue / scaling if needed" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w2-wed-notes"></textarea>
             </div>
           </article>
 
@@ -814,8 +1030,8 @@
                 if possible for progress.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Progress vs Week 1" />
+                <label><input type="checkbox" data-key="w2-thu-jump" /> Completed</label>
+                <input type="text" data-key="w2-thu-jump-notes" placeholder="Progress vs Week 1" />
               </div>
             </div>
 
@@ -828,8 +1044,8 @@
                 <strong>KB rows (24 kg): 14 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Any form breakdown?" />
+                <label><input type="checkbox" data-key="w2-thu-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w2-thu-murph-notes" placeholder="Any form breakdown?" />
               </div>
             </div>
 
@@ -841,14 +1057,14 @@
                 (e.g. Oliveira-style pressure / movement if known).
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Key focus today" />
+                <label><input type="checkbox" data-key="w2-thu-bjj" /> Done</label>
+                <input type="text" data-key="w2-thu-bjj-notes" placeholder="Key focus today" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w2-thu-notes"></textarea>
             </div>
           </article>
 
@@ -868,14 +1084,14 @@
                 <strong>Chin-ups: 6 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Scaling? bands / incline if needed" />
+                <label><input type="checkbox" data-key="w2-fri-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w2-fri-murph-notes" placeholder="Scaling? bands / incline if needed" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w2-fri-notes"></textarea>
             </div>
           </article>
 
@@ -895,8 +1111,8 @@
                 <strong>KB rows (24 kg): 16 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Chest / lats fatigue" />
+                <label><input type="checkbox" data-key="w2-sat-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w2-sat-murph-notes" placeholder="Chest / lats fatigue" />
               </div>
             </div>
 
@@ -909,14 +1125,14 @@
                 Focus on pacing and breathing.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Total time / avg 1 km pace" />
+                <label><input type="checkbox" data-key="w2-sat-hyrox" /> Completed</label>
+                <input type="text" data-key="w2-sat-hyrox-notes" placeholder="Total time / avg 1 km pace" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w2-sat-notes"></textarea>
             </div>
           </article>
 
@@ -938,14 +1154,14 @@
                 20–30 minutes easy solo drilling, reinforcing movements from the week.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Focus / how tired you felt" />
+                <label><input type="checkbox" data-key="w2-sun-bjj" /> Done</label>
+                <input type="text" data-key="w2-sun-bjj-notes" placeholder="Focus / how tired you felt" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w2-sun-notes"></textarea>
             </div>
           </article>
         </div>
@@ -983,8 +1199,8 @@
                 or maintain to manage overall fatigue.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Progress vs Week 2" />
+                <label><input type="checkbox" data-key="w3-mon-jump" /> Done</label>
+                <input type="text" data-key="w3-mon-jump-notes" placeholder="Progress vs Week 2" />
               </div>
             </div>
 
@@ -997,14 +1213,14 @@
                 <strong>Chin-ups: 7 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Any scaling required?" />
+                <label><input type="checkbox" data-key="w3-mon-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w3-mon-murph-notes" placeholder="Any scaling required?" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w3-mon-notes"></textarea>
             </div>
           </article>
 
@@ -1024,8 +1240,8 @@
                 <strong>KB rows (24 kg): 18 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Form / joint feedback" />
+                <label><input type="checkbox" data-key="w3-tue-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w3-tue-murph-notes" placeholder="Form / joint feedback" />
               </div>
             </div>
 
@@ -1034,11 +1250,11 @@
               <div class="workout-title">Half Hyrox Simulation</div>
               <div class="workout-desc">
                 Half-distance Hyrox, keep effort strong but controlled.
-                This is still more of a “practice” session.
+                This is still more of a "practice" session.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Total time / difficulty" />
+                <label><input type="checkbox" data-key="w3-tue-hyrox" /> Completed</label>
+                <input type="text" data-key="w3-tue-hyrox-notes" placeholder="Total time / difficulty" />
               </div>
             </div>
 
@@ -1049,14 +1265,14 @@
                 20–30 minutes. Combine sequences into flowing chains to simulate scrambles.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Chains / transitions" />
+                <label><input type="checkbox" data-key="w3-tue-bjj" /> Done</label>
+                <input type="text" data-key="w3-tue-bjj-notes" placeholder="Chains / transitions" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w3-tue-notes"></textarea>
             </div>
           </article>
 
@@ -1076,14 +1292,14 @@
                 <strong>Chin-ups: 8 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="How close to failure?" />
+                <label><input type="checkbox" data-key="w3-wed-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w3-wed-murph-notes" placeholder="How close to failure?" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w3-wed-notes"></textarea>
             </div>
           </article>
 
@@ -1099,11 +1315,11 @@
               <div class="workout-title">Basketball Jump Session</div>
               <div class="workout-desc">
                 Third week of jump work. Try consistent jump technique and track
-                if you’re getting closer to the rim / dunk.
+                if you're getting closer to the rim / dunk.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Jump height / rim touches" />
+                <label><input type="checkbox" data-key="w3-thu-jump" /> Completed</label>
+                <input type="text" data-key="w3-thu-jump-notes" placeholder="Jump height / rim touches" />
               </div>
             </div>
 
@@ -1116,8 +1332,8 @@
                 <strong>KB rows (24 kg): 20 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Any scaling / pauses" />
+                <label><input type="checkbox" data-key="w3-thu-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w3-thu-murph-notes" placeholder="Any scaling / pauses" />
               </div>
             </div>
 
@@ -1129,14 +1345,14 @@
                 higher-volume week.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="RPE / drill notes" />
+                <label><input type="checkbox" data-key="w3-thu-bjj" /> Done</label>
+                <input type="text" data-key="w3-thu-bjj-notes" placeholder="RPE / drill notes" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w3-thu-notes"></textarea>
             </div>
           </article>
 
@@ -1156,14 +1372,14 @@
                 <strong>Chin-ups: 9 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Form / rest pattern" />
+                <label><input type="checkbox" data-key="w3-fri-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w3-fri-murph-notes" placeholder="Form / rest pattern" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w3-fri-notes"></textarea>
             </div>
           </article>
 
@@ -1183,8 +1399,8 @@
                 <strong>KB rows (24 kg): 22 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Chest / back fatigue" />
+                <label><input type="checkbox" data-key="w3-sat-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w3-sat-murph-notes" placeholder="Chest / back fatigue" />
               </div>
             </div>
 
@@ -1197,14 +1413,14 @@
                 This is your biggest running push before Week 4 full Hyrox.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Total time / avg 1 km pace" />
+                <label><input type="checkbox" data-key="w3-sat-hyrox" /> Completed</label>
+                <input type="text" data-key="w3-sat-hyrox-notes" placeholder="Total time / avg 1 km pace" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w3-sat-notes"></textarea>
             </div>
           </article>
 
@@ -1226,14 +1442,14 @@
                 20–30 minutes, easy pace – mostly technique and flow, not conditioning.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Any new insights / ideas" />
+                <label><input type="checkbox" data-key="w3-sun-bjj" /> Done</label>
+                <input type="text" data-key="w3-sun-bjj-notes" placeholder="Any new insights / ideas" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w3-sun-notes"></textarea>
             </div>
           </article>
         </div>
@@ -1271,8 +1487,8 @@
                 or reduce slightly as you prepare for the full Hyrox.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Loads / feel" />
+                <label><input type="checkbox" data-key="w4-mon-jump" /> Done</label>
+                <input type="text" data-key="w4-mon-jump-notes" placeholder="Loads / feel" />
               </div>
             </div>
 
@@ -1285,14 +1501,14 @@
                 <strong>Chin-ups: 10 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Feasibility / scaling if needed" />
+                <label><input type="checkbox" data-key="w4-mon-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w4-mon-murph-notes" placeholder="Feasibility / scaling if needed" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w4-mon-notes"></textarea>
             </div>
           </article>
 
@@ -1312,8 +1528,8 @@
                 <strong>KB rows (24 kg): 24 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Any need to reduce volume?" />
+                <label><input type="checkbox" data-key="w4-tue-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w4-tue-murph-notes" placeholder="Any need to reduce volume?" />
               </div>
             </div>
 
@@ -1325,8 +1541,8 @@
                 to keep something in reserve for the full Hyrox.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Total time / readiness check" />
+                <label><input type="checkbox" data-key="w4-tue-hyrox" /> Completed</label>
+                <input type="text" data-key="w4-tue-hyrox-notes" placeholder="Total time / readiness check" />
               </div>
             </div>
 
@@ -1337,14 +1553,14 @@
                 20–30 minutes – keep intensity moderate, prioritise quality movement.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Energy vs previous weeks" />
+                <label><input type="checkbox" data-key="w4-tue-bjj" /> Done</label>
+                <input type="text" data-key="w4-tue-bjj-notes" placeholder="Energy vs previous weeks" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w4-tue-notes"></textarea>
             </div>
           </article>
 
@@ -1364,14 +1580,14 @@
                 <strong>Chin-ups: 11 reps</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Intensity / any modifications" />
+                <label><input type="checkbox" data-key="w4-wed-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w4-wed-murph-notes" placeholder="Intensity / any modifications" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w4-wed-notes"></textarea>
             </div>
           </article>
 
@@ -1387,11 +1603,11 @@
               <div class="workout-title">Basketball Jump Session</div>
               <div class="workout-desc">
                 Final week jump session. Keep quality high, volume moderate.
-                Think “sharpening”, not destroying yourself.
+                Think "sharpening", not destroying yourself.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Best jumps / how close to dunk" />
+                <label><input type="checkbox" data-key="w4-thu-jump" /> Completed</label>
+                <input type="text" data-key="w4-thu-jump-notes" placeholder="Best jumps / how close to dunk" />
               </div>
             </div>
 
@@ -1404,8 +1620,8 @@
                 <strong>KB rows (24 kg): 26 reps/side</strong>.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Any scaling due to full Hyrox coming" />
+                <label><input type="checkbox" data-key="w4-thu-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w4-thu-murph-notes" placeholder="Any scaling due to full Hyrox coming" />
               </div>
             </div>
 
@@ -1417,14 +1633,14 @@
                 and seminar-style demands.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Key movements / positions" />
+                <label><input type="checkbox" data-key="w4-thu-bjj" /> Done</label>
+                <input type="text" data-key="w4-thu-bjj-notes" placeholder="Key movements / positions" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w4-thu-notes"></textarea>
             </div>
           </article>
 
@@ -1445,14 +1661,14 @@
                 Consider stopping a couple of reps short of failure to stay fresh.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All 5 mini-sessions</label>
-                <input type="text" placeholder="Actual reps / adjustments" />
+                <label><input type="checkbox" data-key="w4-fri-murph" /> All 5 mini-sessions</label>
+                <input type="text" data-key="w4-fri-murph-notes" placeholder="Actual reps / adjustments" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w4-fri-notes"></textarea>
             </div>
           </article>
 
@@ -1473,8 +1689,8 @@
                 You may slightly reduce volume here if needed for Hyrox.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> All / partially completed</label>
-                <input type="text" placeholder="What you actually did" />
+                <label><input type="checkbox" data-key="w4-sat-murph" /> All / partially completed</label>
+                <input type="text" data-key="w4-sat-murph-notes" placeholder="What you actually did" />
               </div>
             </div>
 
@@ -1482,19 +1698,19 @@
               <span class="goal-tag hyrox">Hyrox</span>
               <div class="workout-title">Full Hyrox Simulation (Pro Weights)</div>
               <div class="workout-desc">
-                Full Hyrox (8 × 1 km runs with all stations). 
+                Full Hyrox (8 × 1 km runs with all stations).
                 Target average pace around <strong>4:45 per 1 km run</strong> if safe,
                 and aim to finish strong. This is your main test towards 1:30.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Completed</label>
-                <input type="text" placeholder="Total time / avg 1 km pace / how it felt" />
+                <label><input type="checkbox" data-key="w4-sat-hyrox" /> Completed</label>
+                <input type="text" data-key="w4-sat-hyrox-notes" placeholder="Total time / avg 1 km pace / how it felt" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea placeholder="Debrief: what worked, what to change next mesocycle."></textarea>
+              <textarea data-key="w4-sat-notes" placeholder="Debrief: what worked, what to change next mesocycle."></textarea>
             </div>
           </article>
 
@@ -1517,19 +1733,134 @@
                 If energy allows, 10–20 minutes of the easiest solo drills at very low intensity.
               </div>
               <div class="log-row">
-                <label><input type="checkbox" /> Done</label>
-                <input type="text" placeholder="Or write 'rest' here" />
+                <label><input type="checkbox" data-key="w4-sun-bjj" /> Done</label>
+                <input type="text" data-key="w4-sun-bjj-notes" placeholder="Or write 'rest' here" />
               </div>
             </div>
 
             <div class="day-notes">
               Day notes:
-              <textarea></textarea>
+              <textarea data-key="w4-sun-notes"></textarea>
             </div>
           </article>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Install Prompt -->
+  <div class="install-prompt" id="installPrompt">
+    <p>Install <strong>2026 Training</strong> for quick access and offline use</p>
+    <div class="btn-row">
+      <button class="btn-install" id="installBtn">Install App</button>
+      <button class="btn-dismiss" id="dismissBtn">Not Now</button>
+    </div>
+  </div>
+
+  <script>
+    // Data persistence with localStorage
+    const STORAGE_KEY = 'training2026_mesocycle1';
+
+    function saveData() {
+      const data = {
+        startDate: document.getElementById('startDate').value,
+        endDate: document.getElementById('endDate').value,
+        inputs: {},
+        checkboxes: {}
+      };
+
+      document.querySelectorAll('input[data-key]').forEach(input => {
+        if (input.type === 'checkbox') {
+          data.checkboxes[input.dataset.key] = input.checked;
+        } else {
+          data.inputs[input.dataset.key] = input.value;
+        }
+      });
+
+      document.querySelectorAll('textarea[data-key]').forEach(textarea => {
+        data.inputs[textarea.dataset.key] = textarea.value;
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+
+      try {
+        const data = JSON.parse(saved);
+
+        if (data.startDate) document.getElementById('startDate').value = data.startDate;
+        if (data.endDate) document.getElementById('endDate').value = data.endDate;
+
+        Object.entries(data.inputs || {}).forEach(([key, value]) => {
+          const el = document.querySelector(`[data-key="${key}"]`);
+          if (el) el.value = value;
+        });
+
+        Object.entries(data.checkboxes || {}).forEach(([key, checked]) => {
+          const el = document.querySelector(`input[data-key="${key}"]`);
+          if (el) el.checked = checked;
+        });
+      } catch (e) {
+        console.error('Error loading saved data:', e);
+      }
+    }
+
+    // Auto-save on any input change
+    document.addEventListener('input', saveData);
+    document.addEventListener('change', saveData);
+
+    // Load saved data on page load
+    document.addEventListener('DOMContentLoaded', loadData);
+
+    // PWA Install prompt
+    let deferredPrompt;
+    const installPrompt = document.getElementById('installPrompt');
+    const installBtn = document.getElementById('installBtn');
+    const dismissBtn = document.getElementById('dismissBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+
+      // Show prompt after a delay if not dismissed before
+      if (!localStorage.getItem('installDismissed')) {
+        setTimeout(() => {
+          installPrompt.classList.add('show');
+        }, 3000);
+      }
+    });
+
+    installBtn?.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+
+      if (outcome === 'accepted') {
+        installPrompt.classList.remove('show');
+      }
+      deferredPrompt = null;
+    });
+
+    dismissBtn?.addEventListener('click', () => {
+      installPrompt.classList.remove('show');
+      localStorage.setItem('installDismissed', 'true');
+    });
+
+    // Add new mesocycle placeholder
+    document.getElementById('addMesocycleBtn')?.addEventListener('click', () => {
+      alert('New mesocycle feature coming soon! You can duplicate this file and modify the content for your next training block.');
+    });
+
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(reg => console.log('Service Worker registered'))
+        .catch(err => console.log('Service Worker registration failed:', err));
+    }
+  </script>
 </body>
 </html>
